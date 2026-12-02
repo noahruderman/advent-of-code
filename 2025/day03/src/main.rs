@@ -55,7 +55,7 @@ fn soln2() {
             let d = c.to_digit(10).unwrap();
 
             // pop digits from stk if we can increase the joltage
-            while !stk.is_empty() && &d > stk.last().unwrap() && (i+12-stk.len() < slen) {
+            while !stk.is_empty() && d > *stk.last().unwrap() && (i+12-stk.len() < slen) {
                 stk.pop();
             }
 
