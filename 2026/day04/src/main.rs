@@ -50,8 +50,7 @@ fn instruction_count(line: &Vec<char>) -> usize {
         return r;
     }
 
-    assert!(false);
-    0
+    panic!();
 }
 
 fn soln1(data: &Vec<Vec<char>>) {
