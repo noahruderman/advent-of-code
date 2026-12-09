@@ -7,11 +7,7 @@ fn main() {
 }
 
 fn str_to_vec(s: &str) -> Vec<char> {
-    let mut line = Vec::new();
-    for ch in s.chars() {
-        line.push(ch);
-    }
-    line
+    s.chars().collect()
 }
 
 fn get_input() -> Vec<Vec<char>> {
@@ -54,11 +50,9 @@ fn instruction_count(line: &Vec<char>) -> usize {
 }
 
 fn soln1(data: &Vec<Vec<char>>) {
-    let mut instructions = 0;
-
-    for line in data {
-        instructions += instruction_count(line);
-    }
+    let instructions = data
+        .iter()
+        .fold(0, |acc, line| acc + instruction_count(line));
 
     println!("{}", instructions);
 }

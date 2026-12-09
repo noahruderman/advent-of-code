@@ -23,8 +23,7 @@ fn get_input() -> Vec<Button> {
     let _ = stdin.read_line(&mut buffer);
 
     for splt in buffer.trim().split(' ') {
-        let mut s = splt.replace("[", "");
-        s = s.replace("]", "");
+        let s = splt.replace("[", "").replace("]", "");
         println!("{}", s);
 
         if s == "oct" {
